@@ -39,7 +39,7 @@ const RULES = [
     label: "Prerequisite / requisite not met",
     patterns: [/requisites? (for the class )?are not met/i, /(pre-?)?requisites? (have )?not (been )?met/i, /have not (met|completed) the (pre-?)?requisite/i],
     card: {
-      likely: "LOUIE does not see the prerequisite as satisfied — often transfer credit not yet posted or not recognized.",
+      likely: "LOUIE does not see the prerequisite as satisfied. One possible cause is transfer credit not yet posted or not recognized; the error alone does not prove the cause.",
       uncertain: "Whether you actually completed an equivalent course; the tool cannot check your record.",
       nextSteps: [
         "Check whether the prerequisite (or its transfer equivalent) appears on your NAU record.",
@@ -63,14 +63,14 @@ const RULES = [
     label: "Time conflict",
     patterns: [/time conflict/i, /cannot add this class due to a time conflict/i],
     card: {
-      likely: "The class overlaps a class you are already enrolled in. The 4–5 digit number in the error is the conflicting enrolled class.",
+      likely: "The class overlaps a class you are already enrolled in. In the standard LOUIE wording, the 4-5 digit number names the conflicting enrolled class.",
       uncertain: "Which of the two classes you actually want to keep — that is your call, not the tool's.",
       nextSteps: [
         "Pick a different section, or drop/swap the conflicting class.",
         "Waitlisting with a conflict only works through Swap: if a seat opens, swap enrolls you and drops the other class. A plain waitlist add will never auto-enroll you while the conflict stands.",
         "A permission number does not fix a time conflict.",
       ],
-      contact: "Nobody — this is resolved in LOUIE by section choice or swap. The Registrar Override Authorization form lists time conflict as a category, but it needs the required signatures/stamps.",
+      contact: "Nobody for the section/swap route. If you instead request a time-conflict exception, contact the offering department: the Registrar Override Authorization form lists time conflict as a category and needs the required signatures and department stamp.",
       materials: ["If you pursue the paper override: completed Override Authorization form with signatures and department stamp."],
       limits: ["Waitlist auto-enrollment checks time conflicts before enrolling you."],
       sources: [SOURCES.timeConflictError, SOURCES.waitlist, SOURCES.registrarForms],
