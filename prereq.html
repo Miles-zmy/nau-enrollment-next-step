@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAU Prerequisite Map (prototype)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+input{font-size:1rem;padding:.4rem;text-transform:uppercase}
+button{padding:.4rem .8rem;margin:.2rem}
+.card{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.6rem 0}
+.node{border:1px solid #888;border-radius:6px;padding:.2rem .6rem;font-weight:600}
+.alt{display:flex;flex-direction:column;gap:.3rem}
+small{color:#555}
+</style>
+</head>
+<body>
+<h1>NAU Prerequisite Map (prototype)</h1>
+<p>Enter a course code to see its direct and indirect prerequisites, and which courses it directly or indirectly unlocks (or blocks if missing).</p>
+<p><small>Not an official NAU tool. This small dataset may be incomplete or out of date; verify prerequisites in the NAU catalog or with your academic advisor. Courses joined by a slash are shown as listed alternatives.</small></p>
+<label>Course code <input id="q" placeholder="e.g. MAT 239" value="MAT239"></label>
+<button id="go">Show impact</button>
+<div id="chips"></div>
+<div id="out"></div>
+<h2>Dependency graph</h2>
+<div class="chain"><span class="alt"><span class="node">MAT237</span><span class="node">MAT238</span></span><span>-&gt;</span><span class="node">MAT239</span><span>-&gt;</span><span class="node">MAT368</span></div>
+<div class="chain"><span class="alt"><span class="node">MAT121</span><span class="node">MAT136</span></span><span>-&gt;</span><span class="node">MAT226</span></div>
+<div class="chain"><span class="node">ISM120</span><span>-&gt;</span><span class="node">BAN210</span></div>
+<p><small>Arrows point from prerequisite to the course that needs it. MAT239 blocks MAT368 until MAT239 is completed.</small></p>
+<script>
+const PREREQ={MAT239:['MAT237','MAT238'],MAT368:['MAT239'],MAT226:['MAT121','MAT136'],BAN210:['ISM120']};
+const COURSES=['MAT121','MAT136','MAT226','MAT237','MAT238','MAT239','MAT368','ISM120','BAN210'];
+const DOWN={};
+for(const c of COURSES)DOWN[c]=[];
+for(const [course,pres] of Object.entries(PREREQ))for(const p of pres)DOWN[p].push(course);
+const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e;};
+function closure(start,edges){const seen=new Set(),queue=[...(edges[start]||[])];while(queue.length){const c=queue.shift();if(seen.has(c))continue;seen.add(c);for(const n of edges[c]||[])queue.push(n);}return [...seen];}
+function section(title,codes,empty){const d=el('div');d.appendChild(el('h3',title));if(!codes.length)d.appendChild(el('p',empty));else{const u=el('ul');for(const c of codes)u.appendChild(el('li',c));d.appendChild(u);}return d;}
+function show(){
+  const code=document.getElementById('q').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const out=document.getElementById('out');out.textContent='';
+  const card=el('div');card.className='card';
+  if(!COURSES.includes(code)){
+    card.appendChild(el('h2','Not in this dataset'));
+    card.appendChild(el('p','No prerequisite data here for '+(code||'that input')+'. Known courses: '+COURSES.join(', ')+'. Check the NAU catalog or ask your academic advisor.'));
+    out.appendChild(card);return;
+  }
+  const directPre=PREREQ[code]||[];
+  const allPre=closure(code,PREREQ);
+  const indirectPre=allPre.filter(c=>!directPre.includes(c));
+  const directDown=DOWN[code]||[];
+  const allDown=closure(code,DOWN);
+  const indirectDown=allDown.filter(c=>!directDown.includes(c));
+  card.appendChild(el('h2',code));
+  card.appendChild(section('Direct prerequisites',directPre,'None listed in this dataset.'));
+  card.appendChild(section('Indirect prerequisites (through the direct ones)',indirectPre,'None.'));
+  card.appendChild(section('Directly unlocks / blocks if missing',directDown,'No course in this dataset lists it as a prerequisite.'));
+  card.appendChild(section('Indirectly affected downstream',indirectDown,'None.'));
+  out.appendChild(card);
+}
+const chips=document.getElementById('chips');
+for(const c of COURSES){const b=el('button',c);b.onclick=()=>{document.getElementById('q').value=c;show();};chips.appendChild(b);}
+document.getElementById('go').onclick=show;
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')show();});
+show();
+</script>
+</body>
+</html>
