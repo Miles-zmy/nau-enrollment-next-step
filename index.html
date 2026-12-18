@@ -16,7 +16,7 @@
 <p>Paste the exact LOUIE enrollment error. You get a next-step card: what it likely is,
 what is still uncertain, who to contact, what to prepare, and the NAU page each claim comes from.</p>
 <p><small>Not an official NAU tool. It does not connect to LOUIE, submit anything, or decide approvals.
-Remove your name, student ID, and any personal info before pasting. Recognized errors are handled locally in your browser. For unrecognized errors, nothing is sent unless you click "Send to AI analysis" — then the error text goes via Cloudflare to OpenRouter and may be processed by its model provider. Remove name, student ID, and personal info first, or do not send and ask the NAU Registrar or your advisor.</small></p>
+Remove your name, student ID, and any personal info before pasting. Recognized errors are handled locally in your browser. For unrecognized errors, nothing is sent unless you click "Send to AI analysis" — then the error text goes via Cloudflare to NVIDIA and may be processed by its model provider. Remove name, student ID, and personal info first, or do not send and ask the NAU Registrar or your advisor.</small></p>
 <textarea id="err" placeholder="e.g. Error: You cannot add this class due to a time conflict with class 1234. Select another class."></textarea>
 <br><button id="go">Get next step</button>
 <p><small>Try an example:
@@ -38,7 +38,7 @@ document.getElementById('go').onclick = () => {
     const p=el('p'); const a=el('a','Report the uncovered error wording only — GitHub Issues are public, never paste name, student ID, or schedule');
     a.href='https://github.com/Miles-zmy/nau-enrollment-next-step/issues/new?title=Uncovered%20error&body=De-identified%20error%20wording%20only%20(Issues%20are%20public)%3A%0A%0A';
     p.appendChild(a); card.appendChild(p);
-    const note=el('p','Optional AI analysis: only if you click below, this error text is sent via Cloudflare to OpenRouter. Remove personal info first. AI output is a guess, not official guidance.');
+    const note=el('p','Optional AI analysis: only if you click below, this error text is sent via Cloudflare to NVIDIA. Remove personal info first. AI output is a guess, not official guidance.');
     const btn=el('button','Send to AI analysis');
     btn.onclick=async()=>{ btn.disabled=true; btn.textContent='Sending...';
       try{ const r=await fetch('https://nau-enrollment-ai.labulailabulai.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({error:document.getElementById('err').value})});
