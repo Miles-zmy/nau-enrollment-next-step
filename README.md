@@ -5,7 +5,7 @@ what is still uncertain, who to contact first, what materials to prepare, and th
 source page behind every claim.
 
 **Not an official NAU tool.** It does not connect to LOUIE, submit requests, or decide
-approvals. Rules decide the path; there is no AI judgment in v0.
+approvals. Rules decide the path.
 
 ## Covered in v1
 - Class full → waitlist (incl. swap and the 9-unit cap that nothing overrides)
