@@ -7,6 +7,15 @@ source page behind every claim.
 **Not an official NAU tool.** It does not connect to LOUIE, submit requests, or decide
 approvals. Rules decide the path.
 
+## Archive note (2026-12-18)
+
+This project is archived and no longer maintained.
+
+- **Why it was built:** LOUIE enrollment errors are terse and rarely say who can actually help. This prototype turned three covered errors into a next-step card citing official NAU sources, and failed closed ("not covered") on everything else instead of guessing.
+- **Why it stopped:** It only ever covered three error categories, with no external user testing and no usage data to show it helped anyone. The rules also need rechecking against official pages every term. Without evidence of real use, expanding coverage or maintaining it further was not justified.
+- **Why the AI fallback was removed:** Unmatched errors are exactly where a language model is most likely to invent policy, deadlines, or approval status, and its answers could not be verified against a student's actual record. It also required sending pasted error text to a third-party model and maintaining an API key and upstream model. Presenting unverifiable guesses as guidance was worse than saying "not covered" and pointing to an advisor, so the AI button, the fetch call, and the Worker behind them were removed.
+- **Why no seat alerts or waitlist predictions:** Seat alerts would require repeatedly checking LOUIE or an unofficial data source, which this static page cannot do reliably or appropriately. Waitlist predictions would be speculation: there is no dependable data here on queue movement or other students' behavior, and a made-up probability could mislead students about their chances and timing.
+
 ## Covered in v1
 - Class full → waitlist (incl. swap and the 9-unit cap that nothing overrides)
 - Prerequisite / requisite not met → FCB online override form vs. department route
