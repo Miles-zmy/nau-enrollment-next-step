@@ -16,7 +16,7 @@
 <p>Paste the exact LOUIE enrollment error. You get a next-step card: what it likely is,
 what is still uncertain, who to contact, what to prepare, and the NAU page each claim comes from.</p>
 <p><small>Not an official NAU tool. It does not connect to LOUIE, submit anything, or decide approvals.
-Remove your name, student ID, and any personal info before pasting. Nothing leaves your browser.</small></p>
+Remove your name, student ID, and any personal info before pasting. Classification runs locally in your browser; this tool does not upload your input.</small></p>
 <textarea id="err" placeholder="e.g. Error: You cannot add this class due to a time conflict with class 1234. Select another class."></textarea>
 <br><button id="go">Get next step</button>
 <p><small>Try an example:
@@ -30,7 +30,7 @@ Remove your name, student ID, and any personal info before pasting. Nothing leav
 document.getElementById('go').onclick = () => {
   const r = classify(document.getElementById('err').value);
   const out = document.getElementById('out');
-  if (r.unknown) { out.innerHTML = '<div class="card warn"><b>Not covered.</b><p>' + r.reason + '</p><p><a href="https://github.com/Miles-zmy/nau-enrollment-next-step/issues/new?title=Uncovered%20error&body=Error%20text%20(remove%20name%2Fstudent%20ID%20first)%3A%0A%0A">Report this uncovered error (remove personal info first)</a></p></div>'; return; }
+  if (r.unknown) { out.innerHTML = '<div class="card warn"><b>Not covered.</b><p>' + r.reason + '</p><p><a href="https://github.com/Miles-zmy/nau-enrollment-next-step/issues/new?title=Uncovered%20error&body=De-identified%20error%20wording%20only%20(Issues%20are%20public)%3A%0A%0A">Report the uncovered error wording only — GitHub Issues are public, never paste name, student ID, or schedule</a></p></div>'; return; }
   out.innerHTML = r.matched.map(m => {
     const c = m.card;
     const li = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';

@@ -7,7 +7,7 @@ source page behind every claim.
 **Not an official NAU tool.** It does not connect to LOUIE, submit requests, or decide
 approvals. Rules decide the path; there is no AI judgment in v0.
 
-## Covered in v0
+## Covered in v1
 - Class full → waitlist (incl. swap and the 9-unit cap that nothing overrides)
 - Prerequisite / requisite not met → FCB online override form vs. department route
 - Time conflict → section choice / swap; a permission number does not fix it
@@ -21,7 +21,6 @@ Open `index.html` in a browser. Tests: `node test.mjs`.
 - Registrar, Class wait list FAQs — https://in.nau.edu/registrar/class-wait-list-faq/
 - FCB Resources and Policies — https://in.nau.edu/franke-advising/fcb-resources-and-policies/
 - FCB Overrides — https://in.nau.edu/franke-advising/current-students/overrides/
-- LOUIE Course Permissions Error transcript — https://in.nau.edu/wp-content/uploads/sites/162/2022/02/Course-Permissions-Error-Transcript.pdf
 - LOUIE Time Conflict Errors transcript — https://in.nau.edu/wp-content/uploads/sites/162/2022/02/Time-Conflict-Errors-Transcript.pdf
 - Registrar Forms and policies — https://in.nau.edu/registrar/forms-and-policies/
 
@@ -29,7 +28,7 @@ Open `index.html` in a browser. Tests: `node test.mjs`.
 
 ### Verified (reproducible)
 - Every routing branch maps to an official NAU Registrar or FCB Advising page (sources above, checked 2026-12-17).
-- 10 automated checks (`node test.mjs`): 6 category cases + 4 near-miss traps (consent required, reserve capacity, hold) that must return "not covered".
+- Automated checks (`node test.mjs`): 3 positive category samples, official-wording variant, and near-miss/multi-error traps (consent, reserve capacity, hold, combined errors) that must return "not covered". Real-student validation: 0.
 - Case list with sources and expected outputs: CASES.md (official wording, 1 de-identified personal case, labeled synthetic boundary cases).
 
 ### NOT verified

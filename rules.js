@@ -17,12 +17,13 @@ const RULES = [
     label: "Class full — waitlist path",
     patterns: [/class is full/i, /wait ?list if class is full/i, /no (available )?seats/i, /enrollment capacity/i],
     card: {
-      likely: "The section is full. This is a capacity problem, not a permission problem.",
+      likely: "The section appears full. Capacity is the visible blocker; other blockers may still apply.",
       uncertain: "Whether a waitlist exists for this section, and your position if you join.",
       nextSteps: [
         "In LOUIE, re-add the class and check \u201CWait List if Class is Full\u201D at Step 1.",
         "If you are already enrolled in another section, or this class conflicts with an enrolled class, use Swap instead of a plain waitlist add — without swap, a time conflict means you will never be auto-enrolled.",
-        "Do not ask FCB faculty for an override because a class is full; FCB policy says full classes go to the waitlist.",
+        "Before joining: confirm this section offers a waitlist, and that no other blocker applies (unmet requisites, consent required, or an enrollment hold can each prevent joining; if a permission number is required, obtain it first and enter it when you join).",
+        "FCB only: do not ask FCB faculty for an override because a class is full; FCB policy says full classes go to the waitlist. Other colleges may differ.",
       ],
       contact: "Nobody yet — waitlist first. If you need the class to graduate, join the waitlist and tell your advisor.",
       materials: ["Nothing to submit. Keep your schedule conflict-free so auto-enrollment can run."],
@@ -36,7 +37,7 @@ const RULES = [
   {
     id: "prerequisite",
     label: "Prerequisite / requisite not met",
-    patterns: [/requisites? (for the class )?are not met/i, /pre-?requisite(s)? (have )?not (been )?met/i, /have not (met|completed) the (pre-?)?requisite/i],
+    patterns: [/requisites? (for the class )?are not met/i, /(pre-?)?requisites? (have )?not (been )?met/i, /have not (met|completed) the (pre-?)?requisite/i],
     card: {
       likely: "LOUIE does not see the prerequisite as satisfied — often transfer credit not yet posted or not recognized.",
       uncertain: "Whether you actually completed an equivalent course; the tool cannot check your record.",
@@ -80,7 +81,15 @@ const RULES = [
 function classify(errorText) {
   const text = String(errorText || "").trim();
   if (!text) return { matched: [], unknown: true, reason: "No error text provided." };
+  const BLOCKERS = [/\bhold\b/i, /consent required/i, /reserve capacity/i, /reserved and you do not meet/i, /corequisite/i];
+  const blocker = BLOCKERS.some((p) => p.test(text));
   const matched = RULES.filter((r) => r.patterns.some((p) => p.test(text)));
+  if (blocker && matched.length > 0) {
+    return { matched: [], unknown: true, reason: "Not enough to decide: the text mentions an uncovered blocker (hold, consent, reserve capacity, or corequisite) alongside a covered keyword. Resolve or identify the uncovered blocker first; a single path would mislead." };
+  }
+  if (matched.length > 1) {
+    return { matched: [], unknown: true, reason: "Multiple restrictions appear in one paste (" + matched.map((m) => m.label).join("; ") + "). Order matters and this tool cannot sequence them safely. Handle one error at a time or ask your advisor." };
+  }
   if (matched.length === 0) {
     return {
       matched: [],
