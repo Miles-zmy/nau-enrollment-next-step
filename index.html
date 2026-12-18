@@ -28,7 +28,7 @@ Remove your name, student ID, and any personal info before pasting. Recognized e
 <script src="rules.js"></script>
 <script>
 const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
-const list=a=>{const u=el('ul');a.forEach(x=>u.appendChild(el('li',x)));return u;};
+const list=a=>{const u=el('ul');a.forEach(x=>u.appendChild(el('li',x)));return u;}; const md=s=>{const esc=String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');const bold=t=>t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');let html='',inList=false;for(const line of esc.split(String.fromCharCode(10))){const m=line.match(/^\s*-\s+(.*)$/);if(m){if(!inList){html+='<ul>';inList=true;}html+='<li>'+bold(m[1])+'</li>';}else{if(inList){html+='</ul>';inList=false;}if(line.trim())html+='<p>'+bold(line)+'</p>';}}if(inList)html+='</ul>';return html;};
 document.getElementById('go').onclick = () => {
   const r = classify(document.getElementById('err').value);
   const out = document.getElementById('out'); out.replaceChildren();
@@ -43,7 +43,7 @@ document.getElementById('go').onclick = () => {
     btn.onclick=async()=>{ btn.disabled=true; btn.textContent='Sending...';
       try{ const r=await fetch('https://nau-enrollment-ai.labulailabulai.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({error:document.getElementById('err').value})});
         const d=await r.json().catch(()=>({}));
-        card.appendChild(el('p', d.text ? 'AI guess (not official): '+d.text : 'AI unavailable / cannot determine. Ask the NAU Registrar or your advisor.'));
+        if(d.text){const ai=el('div');ai.innerHTML='<p><b>AI guess (not official):</b></p>'+md(d.text);card.appendChild(ai);}else card.appendChild(el('p', 'AI unavailable / cannot determine. Ask the NAU Registrar or your advisor.'));
       }catch{ card.appendChild(el('p','AI unavailable / cannot determine. Ask the NAU Registrar or your advisor.')); }
     };
     card.append(note,btn); out.appendChild(card); return;
