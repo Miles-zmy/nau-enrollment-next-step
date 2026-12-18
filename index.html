@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAU Enrollment Next-Step (prototype)</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+  textarea{width:100%;min-height:90px} button{padding:.5rem 1rem;margin:.5rem 0}
+  .card{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}
+  .warn{background:#fff8e1} small{color:#555}
+</style>
+</head>
+<body>
+<h1>NAU Enrollment Next-Step</h1>
+<p>Paste the exact LOUIE enrollment error. You get a next-step card: what it likely is,
+what is still uncertain, who to contact, what to prepare, and the NAU page each claim comes from.</p>
+<p><small>Not an official NAU tool. It does not connect to LOUIE, submit anything, or decide approvals.
+Remove your name, student ID, and any personal info before pasting. Nothing leaves your browser.</small></p>
+<textarea id="err" placeholder="e.g. Error: You cannot add this class due to a time conflict with class 1234. Select another class."></textarea>
+<br><button id="go">Get next step</button>
+<div id="out"></div>
+<script src="rules.js"></script>
+<script>
+document.getElementById('go').onclick = () => {
+  const r = classify(document.getElementById('err').value);
+  const out = document.getElementById('out');
+  if (r.unknown) { out.innerHTML = '<div class="card warn"><b>Not covered.</b><p>' + r.reason + '</p></div>'; return; }
+  out.innerHTML = r.matched.map(m => {
+    const c = m.card;
+    const li = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+    return '<div class="card"><h2>' + m.label + '</h2>' +
+      '<p><b>Likely:</b> ' + c.likely + '</p>' +
+      '<p><b>Still uncertain:</b> ' + c.uncertain + '</p>' +
+      '<p><b>Next steps</b></p>' + li(c.nextSteps) +
+      '<p><b>Contact:</b> ' + c.contact + '</p>' +
+      '<p><b>Prepare</b></p>' + li(c.materials) +
+      '<p><b>Limits</b></p>' + li(c.limits) +
+      '<p><b>Sources:</b> ' + c.sources.map(s => '<a href="' + s + '">' + s + '</a>').join('<br>') + '</p></div>';
+  }).join('');
+};
+</script>
+</body>
+</html>
