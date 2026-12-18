@@ -15,7 +15,7 @@ const RULES = [
   {
     id: "full-waitlist",
     label: "Class full — waitlist path",
-    patterns: [/class is full/i, /wait ?list/i, /no (available )?seats/i, /enrollment capacity/i, /closed class/i],
+    patterns: [/class is full/i, /wait ?list if class is full/i, /no (available )?seats/i, /enrollment capacity/i],
     card: {
       likely: "The section is full. This is a capacity problem, not a permission problem.",
       uncertain: "Whether a waitlist exists for this section, and your position if you join.",
@@ -36,7 +36,7 @@ const RULES = [
   {
     id: "prerequisite",
     label: "Prerequisite / requisite not met",
-    patterns: [/requisites? (for the class )?are not met/i, /pre-?requisite/i, /have not (met|completed)/i, /instructor or department consent/i],
+    patterns: [/requisites? (for the class )?are not met/i, /pre-?requisite(s)? (have )?not (been )?met/i, /have not (met|completed) the (pre-?)?requisite/i],
     card: {
       likely: "LOUIE does not see the prerequisite as satisfied — often transfer credit not yet posted or not recognized.",
       uncertain: "Whether you actually completed an equivalent course; the tool cannot check your record.",
@@ -60,7 +60,7 @@ const RULES = [
   {
     id: "time-conflict",
     label: "Time conflict",
-    patterns: [/time conflict/i, /cannot add this class due to/i],
+    patterns: [/time conflict/i, /cannot add this class due to a time conflict/i],
     card: {
       likely: "The class overlaps a class you are already enrolled in. The 4–5 digit number in the error is the conflicting enrolled class.",
       uncertain: "Which of the two classes you actually want to keep — that is your call, not the tool's.",

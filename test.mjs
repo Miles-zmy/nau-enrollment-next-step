@@ -15,4 +15,20 @@ for (const [input, expect] of cases) {
   console.log(ok ? "PASS" : "FAIL", JSON.stringify(input.slice(0, 50)), "->", got.join(",") || "(unknown)");
   if (!ok) fail++;
 }
-process.exit(fail ? 1 : 0);
+
+// near-miss traps must NOT match
+const traps = [
+  "Instructor or Department Consent Required for this class.",
+  "Available seats are reserved and you do not meet the reserve capacity requirements.",
+  "A hold has been placed on your record.",
+  "You cannot add this class due to a hold.",
+  "Wait list position: 3. Requisites for the class are not met.",
+];
+for (const input of traps.slice(0,4)) {
+  const got = classify(input).matched.map((m) => m.id);
+  const ok = got.length === 0;
+  console.log(ok ? "PASS" : "FAIL", "trap:", input.slice(0,50), "->", got.join(",") || "(unknown)");
+  if (!ok) process.exitCode = 1;
+}
+
+process.exit(fail || process.exitCode ? 1 : 0);

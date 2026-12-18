@@ -19,13 +19,18 @@ what is still uncertain, who to contact, what to prepare, and the NAU page each 
 Remove your name, student ID, and any personal info before pasting. Nothing leaves your browser.</small></p>
 <textarea id="err" placeholder="e.g. Error: You cannot add this class due to a time conflict with class 1234. Select another class."></textarea>
 <br><button id="go">Get next step</button>
+<p><small>Try an example:
+<button class="ex" data-v="This class is full. You may wait list if class is full.">Class full</button>
+<button class="ex" data-v="Requisites for the class are not met.">Prerequisite</button>
+<button class="ex" data-v="Error: You cannot add this class due to a time conflict with class 1234. Select another class.">Time conflict</button>
+</small></p>
 <div id="out"></div>
 <script src="rules.js"></script>
 <script>
 document.getElementById('go').onclick = () => {
   const r = classify(document.getElementById('err').value);
   const out = document.getElementById('out');
-  if (r.unknown) { out.innerHTML = '<div class="card warn"><b>Not covered.</b><p>' + r.reason + '</p></div>'; return; }
+  if (r.unknown) { out.innerHTML = '<div class="card warn"><b>Not covered.</b><p>' + r.reason + '</p><p><a href="https://github.com/Miles-zmy/nau-enrollment-next-step/issues/new?title=Uncovered%20error&body=Error%20text%20(remove%20name%2Fstudent%20ID%20first)%3A%0A%0A">Report this uncovered error (remove personal info first)</a></p></div>'; return; }
   out.innerHTML = r.matched.map(m => {
     const c = m.card;
     const li = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
@@ -39,6 +44,7 @@ document.getElementById('go').onclick = () => {
       '<p><b>Sources:</b> ' + c.sources.map(s => '<a href="' + s + '">' + s + '</a>').join('<br>') + '</p></div>';
   }).join('');
 };
+document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{document.getElementById('err').value=b.dataset.v;document.getElementById('go').click();});
 </script>
 </body>
 </html>

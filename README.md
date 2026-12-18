@@ -25,8 +25,18 @@ Open `index.html` in a browser. Tests: `node test.mjs`.
 - LOUIE Time Conflict Errors transcript — https://in.nau.edu/wp-content/uploads/sites/162/2022/02/Time-Conflict-Errors-Transcript.pdf
 - Registrar Forms and policies — https://in.nau.edu/registrar/forms-and-policies/
 
-## Validation — time savings: TO BE MEASURED (待实测)
-No savings are claimed until real cases are timed.
-| Case (de-identified) | Time to correct next step, no tool | With prototype | Wrong path? | Extra questions needed |
-|---|---|---|---|---|
-| _pending: interview 5 students who hit an enrollment error_ | | | | |
+## Verification & Limitations (updated 2026-12-17)
+
+### Verified (reproducible)
+- Every routing branch maps to an official NAU Registrar or FCB Advising page (sources above, checked 2026-12-17).
+- 10 automated checks (`node test.mjs`): 6 category cases + 4 near-miss traps (consent required, reserve capacity, hold) that must return "not covered".
+- Case list with sources and expected outputs: CASES.md (official wording, 1 de-identified personal case, labeled synthetic boundary cases).
+
+### NOT verified
+- No user interviews or external user testing. Time saved is unmeasured (待实测); no savings are claimed.
+- Only 3 error categories. Unmatched errors fail closed ("not covered") instead of guessing.
+- Repo traffic is not usage; without usage data, real-world effect is unknown.
+
+### Stop / pivot criteria (written before observing)
+- One reproducible misleading recommendation: pause expansion, fix or narrow rules.
+- Spring 2027 add/drop window passes with only self-testing: stop adding features, archive as a sourced reference page.
